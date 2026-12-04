@@ -505,11 +505,13 @@ async function submitForm() {
   }
 
   const unvisited = AXES.filter(a => !visitedAxes.has(a.id));
-  if (unvisited.length) {
-    const names = unvisited.map(a => a.label).join(', ');
-    const proceed = confirm(`You haven't clicked into: ${names}. It's fine to leave sections with no ticks, but make sure you haven't skipped one by mistake. Submit anyway?`);
-    if (!proceed) return;
-  }
+if (unvisited.length) {
+  const names = unvisited.map(a => a.label).join(', ');
+  alert(`You can't submit yet. Please open each of these sections first: ${names}. It's fine to leave a section with no ticks if it doesn't apply.`);
+  switchAxis(unvisited[0].id);
+  document.getElementById('axisTabs').scrollIntoView({ behavior: 'smooth' });
+  return;
+}
 
   const btn = document.getElementById('submitBtn');
   btn.disabled = true;
